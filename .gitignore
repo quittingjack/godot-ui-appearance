@@ -1,0 +1,11 @@
+# Godot 4+ auto-generated cache and local files
+.godot/
+*.translation
+*.export_presets.cfg
+export_presets.cfg
+
+# OS / Editor clutter
+.DS_Store
+Thumbs.db
+*.tmp
+*.log

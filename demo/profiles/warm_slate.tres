@@ -1,0 +1,62 @@
+[gd_resource type="Resource" script_class="UIAppearanceProfile" format=3]
+
+[ext_resource type="Script" path="res://addons/ui_appearance/resources/ui_panel_group_rule.gd" id="1_rwdqu"]
+[ext_resource type="Script" path="res://addons/ui_appearance/resources/ui_appearance_profile.gd" id="2_xrdcm"]
+
+[sub_resource type="Resource" id="Resource_rwdqu"]
+script = ExtResource("1_rwdqu")
+background_opacity = 0.62
+border_opacity = 0.8
+shadow_opacity = 0.25
+content_margin = Vector2(16, 10)
+
+[sub_resource type="Resource" id="Resource_xrdcm"]
+script = ExtResource("1_rwdqu")
+variation_name = &"SidebarPanel"
+background_opacity = 0.88
+border_opacity = 0.9
+shadow_opacity = 0.32
+content_margin = Vector2(16, 14)
+
+[sub_resource type="Resource" id="Resource_w2wmi"]
+script = ExtResource("1_rwdqu")
+variation_name = &"ModalPanel"
+color_role = 1
+background_opacity = 0.95
+border_opacity = 1.0
+shadow_opacity = 0.45
+content_margin = Vector2(20, 16)
+
+[sub_resource type="Resource" id="Resource_fn4dn"]
+script = ExtResource("1_rwdqu")
+variation_name = &"TooltipPanel"
+base_type = &"TooltipPanel"
+color_role = 1
+background_opacity = 0.98
+border_opacity = 1.0
+shadow_opacity = 0.4
+
+[sub_resource type="Resource" id="Resource_kpioj"]
+script = ExtResource("1_rwdqu")
+variation_name = &"AlertPanel"
+color_role = 4
+custom_background_color = Color(0.278, 0.204, 0.106, 1)
+border_opacity = 1.0
+shadow_opacity = 0.35
+
+[resource]
+script = ExtResource("2_xrdcm")
+profile_name = "Warm Slate"
+surface_color = Color(0.114, 0.145, 0.196, 1)
+surface_elevated_color = Color(0.153, 0.192, 0.255, 1)
+surface_inset_color = Color(0.075, 0.098, 0.137, 1)
+border_color = Color(0.345, 0.427, 0.541, 1)
+shadow_color = Color(0.02, 0.031, 0.055, 1)
+separator_color = Color(0.467, 0.561, 0.686, 1)
+default_border_opacity = 0.92
+default_shadow_opacity = 0.3
+text_color = Color(0.925, 0.949, 0.98, 1)
+text_muted_color = Color(0.627, 0.702, 0.796, 1)
+header_accent_color = Color(0.196, 0.278, 0.392, 1)
+danger_color = Color(0.918, 0.38, 0.353, 1)
+panel_groups = Array[ExtResource("1_rwdqu")]([SubResource("Resource_rwdqu"), SubResource("Resource_xrdcm"), SubResource("Resource_w2wmi"), SubResource("Resource_fn4dn"), SubResource("Resource_kpioj")])

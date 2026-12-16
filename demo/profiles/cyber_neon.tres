@@ -1,0 +1,85 @@
+[gd_resource type="Resource" script_class="UIAppearanceProfile" format=3]
+
+[ext_resource type="Script" path="res://addons/ui_appearance/resources/ui_panel_group_rule.gd" id="1_ns6pw"]
+[ext_resource type="Script" path="res://addons/ui_appearance/resources/ui_appearance_profile.gd" id="2_16gl4"]
+
+[sub_resource type="Resource" id="Resource_inbnh"]
+script = ExtResource("1_ns6pw")
+background_opacity = 0.5
+border_opacity = 0.92
+shadow_opacity = 0.35
+content_margin = Vector2(16, 10)
+
+[sub_resource type="Resource" id="Resource_fu5tx"]
+script = ExtResource("1_ns6pw")
+variation_name = &"SidebarPanel"
+background_opacity = 0.76
+border_opacity = 0.88
+shadow_opacity = 0.4
+content_margin = Vector2(16, 14)
+
+[sub_resource type="Resource" id="Resource_b48b8"]
+script = ExtResource("1_ns6pw")
+variation_name = &"ModalPanel"
+color_role = 1
+background_opacity = 0.88
+border_opacity = 1.0
+shadow_opacity = 0.5
+content_margin = Vector2(20, 16)
+
+[sub_resource type="Resource" id="Resource_0a17v"]
+script = ExtResource("1_ns6pw")
+variation_name = &"TooltipPanel"
+base_type = &"TooltipPanel"
+color_role = 1
+background_opacity = 0.95
+border_opacity = 1.0
+shadow_opacity = 0.45
+
+[sub_resource type="Resource" id="Resource_yudgd"]
+script = ExtResource("1_ns6pw")
+variation_name = &"AlertPanel"
+color_role = 4
+custom_background_color = Color(0.231, 0.071, 0.176, 1)
+background_opacity = 0.84
+border_opacity = 1.0
+shadow_opacity = 0.45
+
+[resource]
+script = ExtResource("2_16gl4")
+profile_name = "Cyber Neon"
+surface_color = Color(0.055, 0.071, 0.125, 1)
+surface_elevated_color = Color(0.082, 0.106, 0.184, 1)
+surface_inset_color = Color(0.035, 0.047, 0.086, 1)
+border_color = Color(0.145, 0.788, 0.914, 1)
+shadow_color = Color(0.012, 0.016, 0.039, 1)
+separator_color = Color(0.145, 0.788, 0.914, 1)
+separator_opacity = 0.42
+default_panel_opacity = 0.78
+default_border_opacity = 0.88
+default_shadow_opacity = 0.42
+text_color = Color(0.886, 0.969, 0.996, 1)
+text_muted_color = Color(0.514, 0.678, 0.776, 1)
+header_text_color = Color(0.949, 0.996, 1, 1)
+accent_color = Color(0.129, 0.886, 0.969, 1)
+header_accent_color = Color(0.118, 0.212, 0.349, 1)
+danger_color = Color(0.969, 0.255, 0.569, 1)
+success_color = Color(0.22, 0.929, 0.651, 1)
+button_color = Color(0.114, 0.161, 0.278, 1)
+button_hover_color = Color(0.161, 0.231, 0.388, 1)
+button_pressed_color = Color(0.078, 0.114, 0.204, 1)
+button_border_color = Color(0.18, 0.824, 0.945, 1)
+button_text_color = Color(0.902, 0.976, 1, 1)
+primary_button_color = Color(0.129, 0.824, 0.918, 1)
+primary_button_hover_color = Color(0.259, 0.91, 0.98, 1)
+primary_button_pressed_color = Color(0.086, 0.675, 0.769, 1)
+primary_button_text_color = Color(0.031, 0.071, 0.11, 1)
+danger_button_color = Color(0.886, 0.184, 0.49, 1)
+danger_button_hover_color = Color(0.969, 0.278, 0.584, 1)
+danger_button_pressed_color = Color(0.718, 0.129, 0.388, 1)
+danger_button_text_color = Color(1, 0.957, 0.98, 1)
+button_opacity = 0.9
+button_disabled_opacity = 0.38
+button_border_opacity = 0.95
+corner_radius = 12
+panel_groups = Array[ExtResource("1_ns6pw")]([SubResource("Resource_inbnh"), SubResource("Resource_fu5tx"), SubResource("Resource_b48b8"), SubResource("Resource_0a17v"), SubResource("Resource_yudgd")])

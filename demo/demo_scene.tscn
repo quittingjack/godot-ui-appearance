@@ -1,0 +1,484 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://demo/demo_scene.gd" id="1_scene"]
+[ext_resource type="Script" path="res://demo/demo_backdrop.gd" id="2_backdrop"]
+
+[node name="DemoScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_scene")
+
+[node name="Backdrop" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_backdrop")
+
+[node name="ScreenMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 18
+
+[node name="RootVBox" type="VBoxContainer" parent="ScreenMargin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TopHudBar" type="PanelContainer" parent="ScreenMargin/RootVBox"]
+layout_mode = 2
+theme_type_variation = &"HudPanel"
+
+[node name="HudRow" type="HBoxContainer" parent="ScreenMargin/RootVBox/TopHudBar"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="HudTitle" type="Label" parent="ScreenMargin/RootVBox/TopHudBar/HudRow"]
+layout_mode = 2
+theme_type_variation = &"HudPanelHeaderTitle"
+text = "UI Appearance Preview"
+
+[node name="HudSep1" type="VSeparator" parent="ScreenMargin/RootVBox/TopHudBar/HudRow"]
+layout_mode = 2
+
+[node name="HudGroupTag" type="Label" parent="ScreenMargin/RootVBox/TopHudBar/HudRow"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Group: HudPanel"
+
+[node name="HealthLabel" type="Label" parent="ScreenMargin/RootVBox/TopHudBar/HudRow"]
+layout_mode = 2
+text = "Hull"
+
+[node name="HealthBar" type="ProgressBar" parent="ScreenMargin/RootVBox/TopHudBar/HudRow"]
+custom_minimum_size = Vector2(140, 22)
+layout_mode = 2
+size_flags_vertical = 4
+value = 78.0
+
+[node name="EnergyLabel" type="Label" parent="ScreenMargin/RootVBox/TopHudBar/HudRow"]
+layout_mode = 2
+text = "Power"
+
+[node name="EnergyBar" type="ProgressBar" parent="ScreenMargin/RootVBox/TopHudBar/HudRow"]
+custom_minimum_size = Vector2(120, 22)
+layout_mode = 2
+size_flags_vertical = 4
+value = 64.0
+
+[node name="HudSpacer" type="Control" parent="ScreenMargin/RootVBox/TopHudBar/HudRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ActiveProfileBadge" type="Label" parent="ScreenMargin/RootVBox/TopHudBar/HudRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"AccentLabel"
+text = "Profile: Warm Slate"
+
+[node name="WorkspaceHBox" type="HBoxContainer" parent="ScreenMargin/RootVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="SidebarControls" type="PanelContainer" parent="ScreenMargin/RootVBox/WorkspaceHBox"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_type_variation = &"SidebarPanel"
+
+[node name="SidebarVBox" type="VBoxContainer" parent="ScreenMargin/RootVBox/WorkspaceHBox/SidebarControls"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SidebarHeader" type="PanelContainer" parent="ScreenMargin/RootVBox/WorkspaceHBox/SidebarControls/SidebarVBox"]
+layout_mode = 2
+theme_type_variation = &"HeaderBand"
+
+[node name="SidebarHeaderRow" type="HBoxContainer" parent="ScreenMargin/RootVBox/WorkspaceHBox/SidebarControls/SidebarVBox/SidebarHeader"]
+layout_mode = 2
+
+[node name="SidebarTitle" type="Label" parent="ScreenMargin/RootVBox/WorkspaceHBox/SidebarControls/SidebarVBox/SidebarHeader/SidebarHeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SidebarPanelHeaderTitle"
+text = "Live Appearance Controls"
+
+[node name="SidebarGroupTag" type="Label" parent="ScreenMargin/RootVBox/WorkspaceHBox/SidebarControls/SidebarVBox/SidebarHeader/SidebarHeaderRow"]
+layout_mode = 2
+theme_type_variation = &"HeaderMutedLabel"
+text = "SidebarPanel"
+
+[node name="PresetRow" type="HBoxContainer" parent="ScreenMargin/RootVBox/WorkspaceHBox/SidebarControls/SidebarVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PresetLabel" type="Label" parent="ScreenMargin/RootVBox/WorkspaceHBox/SidebarControls/SidebarVBox/PresetRow"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+text = "Preset"
+
+[node name="PresetOption" type="OptionButton" parent="ScreenMargin/RootVBox/WorkspaceHBox/SidebarControls/SidebarVBox/PresetRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ResetPresetButton" type="Button" parent="ScreenMargin/RootVBox/WorkspaceHBox/SidebarControls/SidebarVBox/PresetRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Reset"
+
+[node name="Sep1" type="HSeparator" parent="ScreenMargin/RootVBox/WorkspaceHBox/SidebarControls/SidebarVBox"]
+layout_mode = 2
+
+[node name="OpacityHeading" type="Label" parent="ScreenMargin/RootVBox/WorkspaceHBox/SidebarControls/SidebarVBox"]
+layout_mode = 2
+theme_type_variation = &"SectionTitle"
+text = "Per-Panel Opacity"
+
+[node name="OpacitySlidersBox" type="VBoxContainer" parent="ScreenMargin/RootVBox/WorkspaceHBox/SidebarControls/SidebarVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Sep2" type="HSeparator" parent="ScreenMargin/RootVBox/WorkspaceHBox/SidebarControls/SidebarVBox"]
+layout_mode = 2
+
+[node name="PaletteHeading" type="Label" parent="ScreenMargin/RootVBox/WorkspaceHBox/SidebarControls/SidebarVBox"]
+layout_mode = 2
+theme_type_variation = &"SectionTitle"
+text = "Quick Palette Swatches"
+
+[node name="PaletteGrid" type="GridContainer" parent="ScreenMargin/RootVBox/WorkspaceHBox/SidebarControls/SidebarVBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="SurfaceSwatchRow" type="HBoxContainer" parent="ScreenMargin/RootVBox/WorkspaceHBox/SidebarControls/SidebarVBox/PaletteGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="SurfaceColorPicker" type="ColorPickerButton" parent="ScreenMargin/RootVBox/WorkspaceHBox/SidebarControls/SidebarVBox/PaletteGrid/SurfaceSwatchRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 26)
+layout_mode = 2
+edit_alpha = false
+
+[node name="SurfaceLabel" type="Label" parent="ScreenMargin/RootVBox/WorkspaceHBox/SidebarControls/SidebarVBox/PaletteGrid/SurfaceSwatchRow"]
+layout_mode = 2
+text = "Surface"
+
+[node name="AccentSwatchRow" type="HBoxContainer" parent="ScreenMargin/RootVBox/WorkspaceHBox/SidebarControls/SidebarVBox/PaletteGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="AccentColorPicker" type="ColorPickerButton" parent="ScreenMargin/RootVBox/WorkspaceHBox/SidebarControls/SidebarVBox/PaletteGrid/AccentSwatchRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 26)
+layout_mode = 2
+edit_alpha = false
+
+[node name="AccentLabel" type="Label" parent="ScreenMargin/RootVBox/WorkspaceHBox/SidebarControls/SidebarVBox/PaletteGrid/AccentSwatchRow"]
+layout_mode = 2
+text = "Accent"
+
+[node name="PrimarySwatchRow" type="HBoxContainer" parent="ScreenMargin/RootVBox/WorkspaceHBox/SidebarControls/SidebarVBox/PaletteGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="PrimaryBtnColorPicker" type="ColorPickerButton" parent="ScreenMargin/RootVBox/WorkspaceHBox/SidebarControls/SidebarVBox/PaletteGrid/PrimarySwatchRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 26)
+layout_mode = 2
+edit_alpha = false
+
+[node name="PrimaryLabel" type="Label" parent="ScreenMargin/RootVBox/WorkspaceHBox/SidebarControls/SidebarVBox/PaletteGrid/PrimarySwatchRow"]
+layout_mode = 2
+text = "Primary Btn"
+
+[node name="DangerSwatchRow" type="HBoxContainer" parent="ScreenMargin/RootVBox/WorkspaceHBox/SidebarControls/SidebarVBox/PaletteGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="DangerBtnColorPicker" type="ColorPickerButton" parent="ScreenMargin/RootVBox/WorkspaceHBox/SidebarControls/SidebarVBox/PaletteGrid/DangerSwatchRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 26)
+layout_mode = 2
+edit_alpha = false
+
+[node name="DangerLabel" type="Label" parent="ScreenMargin/RootVBox/WorkspaceHBox/SidebarControls/SidebarVBox/PaletteGrid/DangerSwatchRow"]
+layout_mode = 2
+text = "Danger Btn"
+
+[node name="HeaderTextSwatchRow" type="HBoxContainer" parent="ScreenMargin/RootVBox/WorkspaceHBox/SidebarControls/SidebarVBox/PaletteGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="HeaderTextColorPicker" type="ColorPickerButton" parent="ScreenMargin/RootVBox/WorkspaceHBox/SidebarControls/SidebarVBox/PaletteGrid/HeaderTextSwatchRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 26)
+layout_mode = 2
+edit_alpha = false
+
+[node name="HeaderTextLabel" type="Label" parent="ScreenMargin/RootVBox/WorkspaceHBox/SidebarControls/SidebarVBox/PaletteGrid/HeaderTextSwatchRow"]
+layout_mode = 2
+text = "Header Text"
+
+[node name="Sep3" type="HSeparator" parent="ScreenMargin/RootVBox/WorkspaceHBox/SidebarControls/SidebarVBox"]
+layout_mode = 2
+
+[node name="BtnOpacityRow" type="HBoxContainer" parent="ScreenMargin/RootVBox/WorkspaceHBox/SidebarControls/SidebarVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BtnOpacityCaption" type="Label" parent="ScreenMargin/RootVBox/WorkspaceHBox/SidebarControls/SidebarVBox/BtnOpacityRow"]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+text = "Btn Opacity"
+
+[node name="ButtonOpacitySlider" type="HSlider" parent="ScreenMargin/RootVBox/WorkspaceHBox/SidebarControls/SidebarVBox/BtnOpacityRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.01
+value = 0.96
+
+[node name="ButtonOpacityValue" type="Label" parent="ScreenMargin/RootVBox/WorkspaceHBox/SidebarControls/SidebarVBox/BtnOpacityRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(46, 0)
+layout_mode = 2
+text = "96%"
+horizontal_alignment = 2
+
+[node name="RadiusRow" type="HBoxContainer" parent="ScreenMargin/RootVBox/WorkspaceHBox/SidebarControls/SidebarVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="RadiusCaption" type="Label" parent="ScreenMargin/RootVBox/WorkspaceHBox/SidebarControls/SidebarVBox/RadiusRow"]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+text = "Corner Radius"
+
+[node name="CornerRadiusSlider" type="HSlider" parent="ScreenMargin/RootVBox/WorkspaceHBox/SidebarControls/SidebarVBox/RadiusRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 20.0
+value = 8.0
+
+[node name="CornerRadiusValue" type="Label" parent="ScreenMargin/RootVBox/WorkspaceHBox/SidebarControls/SidebarVBox/RadiusRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(46, 0)
+layout_mode = 2
+text = "8 px"
+horizontal_alignment = 2
+
+[node name="SidebarHint" type="Label" parent="ScreenMargin/RootVBox/WorkspaceHBox/SidebarControls/SidebarVBox"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Tip: Edit warm_slate.tres in the Godot Inspector while running to watch changes sync live over EditorDebuggerPlugin."
+autowrap_mode = 3
+
+[node name="ShowcaseColumn" type="VBoxContainer" parent="ScreenMargin/RootVBox/WorkspaceHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="ModalPreview" type="PanelContainer" parent="ScreenMargin/RootVBox/WorkspaceHBox/ShowcaseColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"ModalPanel"
+
+[node name="ModalVBox" type="VBoxContainer" parent="ScreenMargin/RootVBox/WorkspaceHBox/ShowcaseColumn/ModalPreview"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ModalHeader" type="PanelContainer" parent="ScreenMargin/RootVBox/WorkspaceHBox/ShowcaseColumn/ModalPreview/ModalVBox"]
+layout_mode = 2
+theme_type_variation = &"HeaderBand"
+
+[node name="ModalHeaderRow" type="HBoxContainer" parent="ScreenMargin/RootVBox/WorkspaceHBox/ShowcaseColumn/ModalPreview/ModalVBox/ModalHeader"]
+layout_mode = 2
+
+[node name="ModalTitle" type="Label" parent="ScreenMargin/RootVBox/WorkspaceHBox/ShowcaseColumn/ModalPreview/ModalVBox/ModalHeader/ModalHeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ModalPanelHeaderTitle"
+text = "Dialog & Action Controls"
+
+[node name="ModalTag" type="Label" parent="ScreenMargin/RootVBox/WorkspaceHBox/ShowcaseColumn/ModalPreview/ModalVBox/ModalHeader/ModalHeaderRow"]
+layout_mode = 2
+theme_type_variation = &"HeaderMutedLabel"
+text = "Group: ModalPanel"
+
+[node name="DemoTabBar" type="TabBar" parent="ScreenMargin/RootVBox/WorkspaceHBox/ShowcaseColumn/ModalPreview/ModalVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+current_tab = 0
+tab_count = 3
+tab_0/title = "Overview"
+tab_1/title = "Button States"
+tab_2/title = "Panel Alpha Summary"
+
+[node name="ModalBody" type="Label" parent="ScreenMargin/RootVBox/WorkspaceHBox/ShowcaseColumn/ModalPreview/ModalVBox"]
+layout_mode = 2
+text = "Every widget in this scene inherits a single shared Theme. Adjusting a UIAppearanceProfile updates colors, typography accents, button states, separators, and each panel group's opacity in-place."
+autowrap_mode = 3
+
+[node name="ModalSep" type="HSeparator" parent="ScreenMargin/RootVBox/WorkspaceHBox/ShowcaseColumn/ModalPreview/ModalVBox"]
+layout_mode = 2
+
+[node name="InputRow" type="HBoxContainer" parent="ScreenMargin/RootVBox/WorkspaceHBox/ShowcaseColumn/ModalPreview/ModalVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SampleInput" type="LineEdit" parent="ScreenMargin/RootVBox/WorkspaceHBox/ShowcaseColumn/ModalPreview/ModalVBox/InputRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Sample text input (focus to preview accent ring)..."
+
+[node name="SampleCheck" type="CheckBox" parent="ScreenMargin/RootVBox/WorkspaceHBox/ShowcaseColumn/ModalPreview/ModalVBox/InputRow"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "Glass HUD Mode"
+
+[node name="ProgressRow" type="HBoxContainer" parent="ScreenMargin/RootVBox/WorkspaceHBox/ShowcaseColumn/ModalPreview/ModalVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ProgressCaption" type="Label" parent="ScreenMargin/RootVBox/WorkspaceHBox/ShowcaseColumn/ModalPreview/ModalVBox/ProgressRow"]
+layout_mode = 2
+text = "Build Sync"
+
+[node name="SampleProgress" type="ProgressBar" parent="ScreenMargin/RootVBox/WorkspaceHBox/ShowcaseColumn/ModalPreview/ModalVBox/ProgressRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+value = 84.0
+
+[node name="ButtonsRow" type="HBoxContainer" parent="ScreenMargin/RootVBox/WorkspaceHBox/ShowcaseColumn/ModalPreview/ModalVBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SecondaryActionButton" type="Button" parent="ScreenMargin/RootVBox/WorkspaceHBox/ShowcaseColumn/ModalPreview/ModalVBox/ButtonsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Standard Button"
+
+[node name="ConfirmActionButton" type="Button" parent="ScreenMargin/RootVBox/WorkspaceHBox/ShowcaseColumn/ModalPreview/ModalVBox/ButtonsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "Primary Action"
+
+[node name="DangerActionButton" type="Button" parent="ScreenMargin/RootVBox/WorkspaceHBox/ShowcaseColumn/ModalPreview/ModalVBox/ButtonsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"DangerButton"
+text = "Danger Action"
+
+[node name="DisabledSampleButton" type="Button" parent="ScreenMargin/RootVBox/WorkspaceHBox/ShowcaseColumn/ModalPreview/ModalVBox/ButtonsRow"]
+layout_mode = 2
+disabled = true
+text = "Disabled"
+
+[node name="ActionFeedbackLabel" type="Label" parent="ScreenMargin/RootVBox/WorkspaceHBox/ShowcaseColumn/ModalPreview/ModalVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SuccessLabel"
+text = "Ready — switch presets or drag any panel opacity slider."
+
+[node name="ModalFooterSep" type="HSeparator" parent="ScreenMargin/RootVBox/WorkspaceHBox/ShowcaseColumn/ModalPreview/ModalVBox"]
+layout_mode = 2
+
+[node name="LiveSummaryLabel" type="Label" parent="ScreenMargin/RootVBox/WorkspaceHBox/ShowcaseColumn/ModalPreview/ModalVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Live Panel Opacity — Hud: 62%  |  Sidebar: 88%  |  Modal: 95%  |  Tooltip: 98%  |  Alert: 90%"
+autowrap_mode = 3
+
+[node name="BottomCardsRow" type="HBoxContainer" parent="ScreenMargin/RootVBox/WorkspaceHBox/ShowcaseColumn"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TooltipCard" type="PanelContainer" parent="ScreenMargin/RootVBox/WorkspaceHBox/ShowcaseColumn/BottomCardsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"TooltipPanel"
+
+[node name="TooltipVBox" type="VBoxContainer" parent="ScreenMargin/RootVBox/WorkspaceHBox/ShowcaseColumn/BottomCardsRow/TooltipCard"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TooltipHeaderRow" type="HBoxContainer" parent="ScreenMargin/RootVBox/WorkspaceHBox/ShowcaseColumn/BottomCardsRow/TooltipCard/TooltipVBox"]
+layout_mode = 2
+
+[node name="TooltipTitle" type="Label" parent="ScreenMargin/RootVBox/WorkspaceHBox/ShowcaseColumn/BottomCardsRow/TooltipCard/TooltipVBox/TooltipHeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SectionTitle"
+text = "Tooltip Card Preview"
+
+[node name="TooltipBadge" type="Label" parent="ScreenMargin/RootVBox/WorkspaceHBox/ShowcaseColumn/BottomCardsRow/TooltipCard/TooltipVBox/TooltipHeaderRow"]
+layout_mode = 2
+theme_type_variation = &"AccentLabel"
+text = "TooltipPanel"
+
+[node name="TooltipDesc" type="Label" parent="ScreenMargin/RootVBox/WorkspaceHBox/ShowcaseColumn/BottomCardsRow/TooltipCard/TooltipVBox"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Tooltips stay legible at high opacity (e.g. 98%) even while HUD overlays fade to translucent glass."
+autowrap_mode = 3
+
+[node name="TooltipStat" type="Label" parent="ScreenMargin/RootVBox/WorkspaceHBox/ShowcaseColumn/BottomCardsRow/TooltipCard/TooltipVBox"]
+layout_mode = 2
+theme_type_variation = &"SuccessLabel"
+text = "+24% Contrast Readability"
+
+[node name="AlertCard" type="PanelContainer" parent="ScreenMargin/RootVBox/WorkspaceHBox/ShowcaseColumn/BottomCardsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"AlertPanel"
+
+[node name="AlertVBox" type="VBoxContainer" parent="ScreenMargin/RootVBox/WorkspaceHBox/ShowcaseColumn/BottomCardsRow/AlertCard"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="AlertHeaderRow" type="HBoxContainer" parent="ScreenMargin/RootVBox/WorkspaceHBox/ShowcaseColumn/BottomCardsRow/AlertCard/AlertVBox"]
+layout_mode = 2
+
+[node name="AlertTitle" type="Label" parent="ScreenMargin/RootVBox/WorkspaceHBox/ShowcaseColumn/BottomCardsRow/AlertCard/AlertVBox/AlertHeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"AlertPanelHeaderTitle"
+text = "Custom-Tinted Banner"
+
+[node name="AlertBadge" type="Label" parent="ScreenMargin/RootVBox/WorkspaceHBox/ShowcaseColumn/BottomCardsRow/AlertCard/AlertVBox/AlertHeaderRow"]
+layout_mode = 2
+theme_type_variation = &"DangerLabel"
+text = "AlertPanel"
+
+[node name="AlertDesc" type="Label" parent="ScreenMargin/RootVBox/WorkspaceHBox/ShowcaseColumn/BottomCardsRow/AlertCard/AlertVBox"]
+layout_mode = 2
+text = "Uses ColorRole.CUSTOM for distinct emphasis panels such as quest completions, warnings, or objective callouts."
+autowrap_mode = 3

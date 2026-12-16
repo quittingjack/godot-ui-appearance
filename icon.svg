@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1b2638"/>
+      <stop offset="100%" stop-color="#0f1724"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3da28c"/>
+      <stop offset="100%" stop-color="#f0b049"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="22" fill="url(#bg)" stroke="#4c6482" stroke-width="3"/>
+  <!-- Back translucent HUD panel -->
+  <rect x="18" y="22" width="66" height="50" rx="10" fill="#2c3e57" fill-opacity="0.62" stroke="#6c89ad" stroke-width="2.5"/>
+  <rect x="26" y="30" width="34" height="7" rx="3.5" fill="#f0b049"/>
+  <rect x="26" y="43" width="48" height="6" rx="3" fill="#dce6f2" fill-opacity="0.7"/>
+  <rect x="26" y="54" width="38" height="6" rx="3" fill="#9fb3cc" fill-opacity="0.65"/>
+  <!-- Foreground elevated modal panel -->
+  <rect x="40" y="48" width="70" height="58" rx="11" fill="#223045" fill-opacity="0.92" stroke="#85a4c9" stroke-width="2.5"/>
+  <rect x="40" y="48" width="70" height="16" rx="10" fill="url(#accent)"/>
+  <circle cx="53" cy="56" r="3.5" fill="#101824"/>
+  <circle cx="64" cy="56" r="3.5" fill="#101824" fill-opacity="0.6"/>
+  <!-- Color swatch dots inside modal -->
+  <circle cx="56" cy="82" r="8" fill="#3da28c" stroke="#f7f9fc" stroke-width="2"/>
+  <circle cx="76" cy="82" r="8" fill="#f0b049" stroke="#f7f9fc" stroke-width="2"/>
+  <circle cx="96" cy="82" r="8" fill="#e75e59" stroke="#f7f9fc" stroke-width="2"/>
+  <!-- Opacity slider bar -->
+  <rect x="48" y="96" width="54" height="4" rx="2" fill="#121a26"/>
+  <rect x="48" y="96" width="34" height="4" rx="2" fill="#3da28c"/>
+  <circle cx="82" cy="98" r="4" fill="#f7f9fc"/>
+</svg>

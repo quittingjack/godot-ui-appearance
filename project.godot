@@ -1,0 +1,47 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Godot UI Appearance Preview"
+config/description="Live UI color palette and per-panel-group opacity preview plugin for Godot 4.7."
+run/main_scene="res://demo/demo_scene.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[autoload]
+
+UIAppearance="*res://addons/ui_appearance/runtime/ui_appearance_controller.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/ui_appearance/plugin.cfg")
+
+[gui]
+
+theme/custom="res://demo/themes/demo_ui_theme.tres"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+
+[ui_appearance]
+
+config/profile_path="res://demo/profiles/warm_slate.tres"
+config/theme_path="res://demo/themes/demo_ui_theme.tres"
+config/presets_dir="res://demo/profiles"
+config/live_editor_preview=true
